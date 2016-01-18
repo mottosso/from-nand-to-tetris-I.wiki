@@ -1,1 +1,1 @@
-Welcome to the from-nand-to-tetris-I wiki!
+Welcome to the wiki for the "From NAND to Tetris" project!
