@@ -289,3 +289,94 @@ zx | nx | zy | ny | f | no | out
  0 | 0  |  0 |  0 | 0 |  0 | x&y
  0 | 1  |  0 |  1 | 0 |  1 | x|y
 ```
+
+Implementing this in the HDL was a challenge! Firstly, it took me a while to realise that the `Mux` is essentially an if-statement. Or rather, a ternary conditional.
+
+```js
+canDrink = age > 21 ? True : False
+Mux(a=false, b=true, sel=age > 21);
+```
+
+But once that was out of the way, the rest was relatively straightforward.
+
+**zx**
+
+Should X get zeroed out, or should it remain untouched?
+
+```js
+Mux(a=x, b=false, sel=zx, out=zeroX);
+```
+
+**nx**
+
+Should the result of whatever happened above be inverted?
+
+```js
+Not16(in=zeroX, out=notX);
+Mux16(a=zeroX, notX, sel=nx, out=outX);
+```
+
+The same then applies to Y.
+
+**f**
+
+Finally the function itself, either `ADD` or `AND`?
+
+```js
+Add16(a=outX, b=outY, out=sumXY); // Figure out addition
+And16(a=outX, b=outY, out=andXY); // Figure out andition
+Mux16(a=andXY, b=sumXY, sel=f, out=outF);
+```
+
+**no**
+
+With the final result at hand, should we invert it?
+
+```js
+Not16(in=outF, out=notOutF);
+Mux16(a=outF, b=notOutF, sel=no, out=out);
+```
+
+Simple. Straightforward. Now for the difficult part..
+
+**zr**
+
+In this case, we need to evaluate each and every bit of the 16-bits available and determine whether any of them is 1. If any of them is 1, then the output is not 0. But how do you concatenate 16-bits into 1?
+
+This took some soulsearching but I eventually remembered that I had done something similar with `Or8Way` in which I considered 8 bits and if any of them was 1, the result was 1.
+
+But the problem is the `Or8Way` only takes 8 bits, and I've got 16!
+
+So in a fluke, I discovered that you can output partial results from any given multi-bit gate.
+
+```js
+Mux16(..., out[0..7]=out1);
+```
+
+That was great, because it meant we could use the `Or8Way` *twice* and then `OR` the results together!
+
+```js
+Or8Way(in=outTmp1, out=zr1);
+Or8Way(in=outTmp2, out=zr2);
+Or(a=zr1, b=zr2, out=zr3);
+```
+
+The one remaining kink was the fact that it wanted an output of 1 if the output *was* 0, and 0 otherwise. So we also need to `NOT` the result.
+
+```js
+Not(in=zr3, out=zr);
+```
+
+And that's it!
+
+**ng**
+
+This one may seem hard at first. How do you perform a greater-than operation with logic gates? I sure didn't know. But I remembered a realisation I had a few days earlier about the 2's complement and about the fact that when the number was negative, the most significant bit was always 1.
+
+That led me to simply `AND` the last bit with 1, and if the result was 1, viola, the number was negative.
+
+```js
+And16(a=out1, b=true, out[15]=ng);
+```
+
+And that's it! A fully functional ALU! WOHUU!
