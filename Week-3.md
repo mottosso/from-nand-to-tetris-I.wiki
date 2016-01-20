@@ -64,3 +64,41 @@ To figure out how many bits of Register you need to store an n-bit number, you c
 ```
 
 - [Binary Logarithm on Wikipedia](https://en.wikipedia.org/wiki/Binary_logarithm)
+
+<br>
+<br>
+<br>
+
+### Thoughts
+
+Interesting observations of things to try differently.
+
+1. Continuous time
+2. A decrementing program counter
+
+#### Continuous Time
+
+The Von Neumann computer architecture assumes that, even though time is continuous in the physical realm, time within a computer is discrete. It is either at time 1, or time 2, or time 3. Time does not progress inbetween these steps.
+
+```
+     ____      ____
+    |    |    |    |
+____|    |____|    |____
+```
+
+The reasoning being, that it is easier to think about a series of operations occurring at the same time within a single time step, as opposed to managing unrelated tasks. To me it sounds like a similar challenge involved in multi-threading and managing tasks you have no direct control over within any given frame of reference.
+
+My question is, seeing as we have already "hit the bottom" of this exploration - or hit the limitation of this approach - could be benefit from a computer where time was continuous? What would change? Can it even be done? Physics certainly allows it. Electricity is continuous, much like time, but would our currently thinking model, or executing one line of code after another, be able to stretch to encompass such a change? If not, what alternative is there, what does it look like? Is the end result more or less efficiency? Efficiency in humans and conveying meaning into code, and/or efficiency in terms of wall-clock time?
+
+#### Decrementing Counter
+
+Another assumption made (only in the Von Neumann architecture?) is that of a program counter only allowing a series of instructions to be read and executed in a single direction. Forwards. Down. Next. Or what have you.
+
+Simply thinking about what it would mean to execute the below code in the reverse direction doesn't seem to make a lot of sense.
+
+```python
+a = 5
+b = a + 5
+```
+
+But that may be due to how we've managed to mend our mind to fit within this forwards way of thinking. It is certainly possible, even with pure software, to devise a programming language that facilitated evaluating lines of code in both directions, but is there any gain to it? What obstacles would we lift, and which are added?
