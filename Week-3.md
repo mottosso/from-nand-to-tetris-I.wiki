@@ -58,7 +58,7 @@ To figure out how many bits of Register you need to store an n-bit number, you c
 >>> # binary_logarithm.py
 >>> import math
 >>> math.log(8, 2)  # 8-bit value, log2
-3.0  # 5 bits
+3.0  # 3 bits required
 >>> math.log(16, 2)
 4.0
 >>> math.log(32, 2)
