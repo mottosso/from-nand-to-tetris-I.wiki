@@ -71,6 +71,68 @@ To figure out how many bits of Register you need to store an n-bit number, you c
 <br>
 <br>
 
+### Register
+
+Once a flip-flop is in place, time has come to stack them together to enable storage of values other than 0 and 1. 4 registers equals a byte, meaning we can now store a number up to 3!
+
+### RAM
+
+RAM is very similar to the register, except it stacks multiple registers as opposed to multiple flip-flops. As 1 register equals 1 byte, 8 registers equals 8 bytes. Meaning we can now store values up to 255!
+
+The interesting part in the implementation however, was how to map the not 6-bit address to each inner-most register of the stacked RAM chips. The address of each RAM chip takes an address of 3 bytes to determine a register, but the RAM64 requires 6 bits as there are 8-times as many registers now. (And remember what I said about the binary algorithm?).
+
+As it turns out, by simply mapping the lower 3 bits of the address directly into the stacked RAM chips, we have successfully mapped each RAM chip to it's proper address. We can then use the *upper* 3 bits to internally determine which of the 8 RAM chips to pick.
+
+How can this work?
+
+Well it took a bit of thinking and a bit of sketching on paper to properly understand this one. If we start with 4 bits and remember that each bit is addressable with an integer between 0-3.
+
+```bash
+  0 0 0 0  # bit
+# 0 1 2 3  # address
+```
+
+Then if we quadruple this amount, we will need twice the amount of bits to determine whether we mean the first 4 bits, the second 4 bits, the third 4 bits or the final fourth 4 bits.
+
+```bash
+  0  0  0  0 # bit
+# 0  1  2  3
+  0  0  0  0
+# 4  5  6  7
+  0  0  0  0
+# 8  9  10 11
+  0  0  0  0
+# 12 13 14 15
+```
+
+The integers all check out. We can access each individual bit by a single integer number between 0-15. So I mentioned that you can figure out which of the stacked units - the *row* in this case - to address by looking at the most significant bits - in this case [2..3] - and the inner registers using the least significant bits - in this case [0..1].
+
+How does that work? Well, let's convert the above into binary and have a look.
+
+```bash
+  0     0     0     0     # bit
+# 0000  0001  0010  0011  # address
+  0     0     0     0
+# 0100  0101  0110  0111
+  0     0     0     0
+# 1000  1001  1010  1011
+  0     0     0     0
+# 1100  1101  1110  1111
+```
+
+A pattern emerges! If you look at the first two bytes; they always remain constant on any given row during increments.
+
+```
+  01  11  # address in binary
+#  1   2  # address in integer
+```
+
+And thus, by only looking at the first two bits, `01` in this case, we can deduce that we are looking at he *second* row. The least significant bits then, `11` in this case`, tells us that we are looking at the register within that row at address 3.
+
+<br>
+<br>
+<br>
+
 ### Thoughts
 
 Interesting observations of things to try differently.
