@@ -1,5 +1,7 @@
 ### Time
 
+> An important reason for considering time, is such that we don't ask the computer to do things faster than it is able.
+
 Time is continuous, but continuous time is difficult to consider when dealing with logic. If 1+1 equals 2, was the second 1 available when it was added to the first? It sounds similar to what I'd expect happen in threading with race conditions. In fact, perhaps threading is a consequence of not considering time when first building the computer. Now what we do is cram time into discrete time steps via threading.
 
 In any case, time within a computer is not continuous. It is discrete; only happening at fixed intervals. Because the circuitry determines logic based on electricity, and electricity not only has a fixed speed but more importantly the circuitry has a fixed speed at which a charge can change from positive to negative. This *delay* means that when we think of a discrete time step..
