@@ -92,6 +92,12 @@ The reasoning being, that it is easier to think about a series of operations occ
 
 My question is, seeing as we have already "hit the bottom" of this exploration - or hit the limitation of this approach - could be benefit from a computer where time was continuous? What would change? Can it even be done? Physics certainly allows it. Electricity is continuous, much like time, but would our currently thinking model, or executing one line of code after another, be able to stretch to encompass such a change? If not, what alternative is there, what does it look like? Is the end result more or less efficiency? Efficiency in humans and conveying meaning into code, and/or efficiency in terms of wall-clock time?
 
+**Update**
+
+By coincidence, I stumbled upon the concept of `FPGA`, for "Field-Programmable Gate Array" which just so happens treats time as a continuous stream. Or rather, it doesn't involve a clock or sequential logic, but rather is a flow of pure electricity that you can program using logic gates. Wow!
+
+My first thought is to implement Hack using this concept and I might do just that once I finish the course and have a holistic view on how it could actually be done.
+
 #### Decrementing Counter
 
 Another assumption made (only in the Von Neumann architecture?) is that of a program counter only allowing a series of instructions to be read and executed in a single direction. Forwards. Down. Next. Or what have you.
